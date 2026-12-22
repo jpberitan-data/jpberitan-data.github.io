@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Pablo Beritán · Analista de datos</title>
+<meta name="description" content="Analista de datos en Montevideo. Tableros en Power BI y limpieza de datos con Python. Seis tableros públicos con datos de INAC, INE y UCI.">
+<link rel="canonical" href="https://jpberitan-data.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Pablo Beritán · Analista de datos">
+<meta property="og:description" content="Datos limpios. Decisiones medibles. Seis tableros en Power BI con datos públicos de Uruguay y de un comercio online.">
+<meta property="og:url" content="https://jpberitan-data.github.io/">
+<meta property="og:image" content="https://jpberitan-data.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#16302A">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="ancho barra-in">
+    <a class="marca" href="#inicio" aria-label="Inicio">
+      <img class="logo" src="img/logo-jb.png" alt="" width="20" height="31">
+      <span>Juan Pablo Beritán</span>
+    </a>
+    <nav>
+      <a href="#tableros">Tableros</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#cv">CV</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="portada">
+  <div class="ancho portada-in">
+    <div class="portada-txt">
+      <p class="nombre">Juan Pablo Beritán</p>
+      <h1>Datos limpios. Decisiones medibles.</h1>
+      <p class="bajada">Analista de datos en el área comercial, en Montevideo. Armo tableros en Power BI y limpio datos con Python para que una pregunta de negocio tenga una respuesta medible.</p>
+      <div class="botones">
+        <a class="btn oro" href="#tableros">Ver los tableros</a>
+        <a class="btn linea" href="cv/CV_JuanPablo_Beritan_Analista_Datos.pdf">Descargar CV</a>
+      </div>
+      <p class="redes"><a href="https://www.linkedin.com/in/jpberitan-data/">LinkedIn</a><span>·</span><a href="https://github.com/jpberitan-data">GitHub</a></p>
+    </div>
+    <figure class="portada-img">
+      <img class="atras" src="img/tableros/serie-5-concentracion-800.jpg" alt="" width="800" height="450">
+      <img class="frente" src="img/tableros/serie-1-carne.jpg" alt="Tablero de exportaciones de carne: el precio puso 2 de cada 3 dólares nuevos" width="1600" height="900">
+    </figure>
+  </div>
+  <div class="ancho datos">
+    <p><b>6</b> tableros públicos en Power BI</p>
+    <p><b>INAC · INE · UCI</b> datos oficiales y abiertos, con la fuente citada</p>
+    <p><b>DAX · Python · Excel</b> modelo, medidas y limpieza a la vista</p>
+  </div>
+</section>
+
+<section id="tableros" class="tableros">
+  <div class="ancho">
+    <h2>Serie «Kilos y pesos»</h2>
+    <p class="intro">Seis tableros con datos públicos. Cada uno desarma un total que parece simple. En GitHub están los datos, el modelo, las medidas DAX y los scripts de limpieza.</p>
+
+    <div class="grilla">
+      <article class="tarjeta">
+        <a class="img" href="img/tableros/serie-1-carne.jpg"><img src="img/tableros/serie-1-carne-800.jpg" alt="Vista previa del tablero de exportaciones de carne" width="800" height="450" loading="lazy"></a>
+        <div class="tarjeta-txt">
+          <p class="meta">Capítulo 1 · INAC, 1980 a 2025</p>
+          <h3>Uruguay no vendió más carne que nunca: la vendió más cara</h3>
+          <p>En 2025 la carne bovina exportó USD&nbsp;653 millones más que en 2024. 444 vinieron del precio y 210 de más toneladas.</p>
+          <p class="etiquetas"><span>Power BI</span><span>DAX</span><span>Python</span></p>
+          <a class="ir" href="https://github.com/jpberitan-data/exportaciones-carne-uruguay">Ver el proyecto en GitHub</a>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <a class="img" href="img/tableros/serie-2-inflacion.jpg"><img src="img/tableros/serie-2-inflacion-800.jpg" alt="Vista previa del tablero de inflación de alimentos" width="800" height="450" loading="lazy"></a>
+        <div class="tarjeta-txt">
+          <p class="meta">Capítulo 2 · INE, IPC 2010 a 2026</p>
+          <h3>Los alimentos no subieron más que el resto, pero son los que más empujan</h3>
+          <p>En noviembre de 2026 aportaron 1,32 de los 5,04 puntos de inflación, porque pesan 25,8% en la canasta. La carne explica más de la mitad de su suba.</p>
+          <p class="etiquetas"><span>Power BI</span><span>DAX</span><span>Python</span></p>
+          <a class="ir" href="https://github.com/jpberitan-data/inflacion-alimentos-uruguay">Ver el proyecto en GitHub</a>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <a class="img" href="img/tableros/serie-3-puerto-super.jpg"><img src="img/tableros/serie-3-puerto-super-800.jpg" alt="Vista previa del tablero Del puerto al súper" width="800" height="450" loading="lazy"></a>
+        <div class="tarjeta-txt">
+          <p class="meta">Capítulo 3 · INAC, INE y BROU, 2012 a 2025</p>
+          <h3>Si afuera pagan más por nuestra carne, ¿acá la pagamos más cara?</h3>
+          <p>Sí, y no es casualidad: la relación entre el precio de exportación y el del súper es de 0,83 sobre 1. En 121 pruebas al azar, lo máximo fue 0,32.</p>
+          <p class="etiquetas"><span>Power BI</span><span>Estadística</span><span>Python</span></p>
+          <a class="ir" href="https://github.com/jpberitan-data/del-puerto-al-super">Ver el proyecto en GitHub</a>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <a class="img" href="img/tableros/serie-4-comercio.jpg"><img src="img/tableros/serie-4-comercio-800.jpg" alt="Vista previa del tablero de ventas de un comercio online" width="800" height="450" loading="lazy"></a>
+        <div class="tarjeta-txt">
+          <p class="meta">Capítulo 4 · UCI Online Retail II, 2009 a 2011</p>
+          <h3>Este comercio vendió 3% más con 4% menos pedidos</h3>
+          <p>Creció por ticket, no por clientes: el ticket promedio pasó de £&nbsp;476 a £&nbsp;509. Y el 20% de los clientes hace el 77% de las ventas.</p>
+          <p class="etiquetas"><span>Power BI</span><span>RFM</span><span>Python</span></p>
+          <a class="ir" href="https://github.com/jpberitan-data/ventas-retail-online">Ver el proyecto en GitHub</a>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <a class="img" href="img/tableros/serie-5-concentracion.jpg"><img src="img/tableros/serie-5-concentracion-800.jpg" alt="Vista previa del tablero de concentración de compradores" width="800" height="450" loading="lazy"></a>
+        <div class="tarjeta-txt">
+          <p class="meta">Capítulo 5 · INAC y UCI</p>
+          <h3>6 de cada 10 dólares de nuestra carne los pagan dos países</h3>
+          <p>Estados Unidos y China pagaron el 61% en 2025. Aun así, la dependencia bajó casi a la mitad: el índice de concentración pasó de 3.760 en 2019 a 2.046.</p>
+          <p class="etiquetas"><span>Power BI</span><span>DAX</span><span>Python</span></p>
+          <a class="ir" href="https://github.com/jpberitan-data/concentracion-de-compradores">Ver el proyecto en GitHub</a>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <a class="img" href="img/tableros/serie-6-plantilla.jpg"><img src="img/tableros/serie-6-plantilla-800.jpg" alt="Vista previa de la plantilla de precio, volumen y mezcla" width="800" height="450" loading="lazy"></a>
+        <div class="tarjeta-txt">
+          <p class="meta">Capítulo 6 · plantilla en Power BI y Excel</p>
+          <h3>Todo total esconde tres historias</h3>
+          <p>Una plantilla que separa cualquier variación de ventas en volumen, mezcla y precio. Los tres efectos suman exacto, con una fila de control que tiene que dar cero.</p>
+          <p class="etiquetas"><span>Power BI</span><span>Excel</span><span>Plantilla</span></p>
+          <a class="ir" href="https://github.com/jpberitan-data/plantilla-precio-volumen-mezcla">Ver el proyecto en GitHub</a>
+        </div>
+      </article>
+    </div>
+    <p class="nota">Cómo leer los colores: el verde es la serie principal, el dorado marca el total o el dato que hay que mirar, y el rojo lo que resta. Las imágenes son vistas previas dibujadas con los mismos datos de cada tablero, no capturas de Power BI.</p>
+  </div>
+</section>
+
+<section class="metodo">
+  <div class="ancho">
+    <h2>Cómo trabajo</h2>
+    <div class="pasos">
+      <div>
+        <h3>Entiendo el proceso antes de tocar los datos</h3>
+        <p>Vengo de la operación. Antes de armar un tablero pregunto cómo se genera cada número y quién lo va a usar.</p>
+      </div>
+      <div>
+        <h3>Limpio y valido antes de graficar</h3>
+        <p>Cito la fuente de cada dato y agrego controles que tienen que cerrar, como una fila que tiene que dar cero. Si un total no cuadra, no se publica.</p>
+      </div>
+      <div>
+        <h3>Mido si el cambio funcionó</h3>
+        <p>Un número sirve si cambia una decisión. En expedición bajé 25% las incidencias midiendo los desvíos y rediseñando los flujos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" class="sobre">
+  <div class="ancho sobre-in">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Soy ingeniero mecánico. Trabajé en logística, en el área de expedición, donde aplicaba mejora continua (Lean): medir los desvíos, encontrar la causa y cambiar el proceso.</p>
+      <p>De ahí pasé a los datos. Hoy trabajo como analista de datos en el área comercial y estudio la Licenciatura en Economía. Me interesan los números que explican cómo funciona un negocio, y también una economía.</p>
+      <h3>Herramientas</h3>
+      <p class="chips"><span>Power BI (DAX, Power Query)</span><span>Python (pandas)</span><span>SQL</span><span>Excel avanzado</span><span>Tableau</span><span>Looker Studio</span></p>
+    </div>
+    <ol class="linea-tiempo">
+      <li><b>2026 – hoy</b><span>Analista de datos, área comercial</span></li>
+      <li><b>2024 – hoy</b><span>Bluestone Studio, analista de datos autónomo</span></li>
+      <li><b>2024 – 2027</b><span>Licenciatura en Economía, TECH Universidad Tecnológica (en curso)</span></li>
+      <li><b>2025</b><span>Curso de Analista de Datos, Coderhouse</span></li>
+      <li><b>2023 – 2026</b><span>GCG Uruguay, expedición. Supervisor desde 2025: diseñé el sistema de KPIs de verificación de procedimientos</span></li>
+      <li><b>2017 – 2023</b><span>Ingeniería Mecánica, Universidad de Matanzas</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cv" class="cv">
+  <div class="ancho cv-in">
+    <div>
+      <h2>Mi CV en una página</h2>
+      <p>Experiencia, formación y herramientas, en PDF.</p>
+    </div>
+    <div class="botones">
+      <a class="btn verde" href="cv/CV_JuanPablo_Beritan_Analista_Datos.pdf">Descargar CV (PDF)</a>
+      <a class="btn linea-oscura" href="https://www.linkedin.com/in/jpberitan-data/">Ver perfil en LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="ancho">
+    <h2>Hablemos</h2>
+    <p>La forma más rápida de escribirme es por LinkedIn.</p>
+    <div class="botones">
+      <a class="btn oro" href="https://www.linkedin.com/in/jpberitan-data/">Escribirme por LinkedIn</a>
+      <a class="btn linea" href="https://github.com/jpberitan-data">Ver mi GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="ancho pie-in">
+    <img class="logo" src="img/logo-jb.png" alt="" width="14" height="22">
+    <p>Juan Pablo Beritán · Montevideo, 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
