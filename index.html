@@ -29,6 +29,7 @@
     </a>
     <nav>
       <a href="#negocios">Negocios</a>
+      <a href="#caso">Caso SQL</a>
       <a href="#tableros">Tableros</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#cv">CV</a>
@@ -60,7 +61,7 @@
   <div class="ancho datos">
     <p><b>6</b> tableros públicos en Power BI</p>
     <p><b>INAC · INE · UCI</b> datos oficiales y abiertos, con la fuente citada</p>
-    <p><b>DAX · Python · Excel</b> modelo, medidas y limpieza a la vista</p>
+    <p><b>SQL · DAX · Python</b> consultas, medidas y limpieza a la vista</p>
   </div>
 </section>
 
@@ -83,6 +84,52 @@
       </div>
       <img class="personaje" src="img/personaje.webp" alt="Juan Pablo Beritán en versión dibujada, señalando las preguntas" width="484" height="700" loading="lazy">
     </div>
+  </div>
+</section>
+
+<section id="caso" class="caso">
+  <div class="ancho">
+    <p class="meta">Caso completo · negocio inventado</p>
+    <h2>Vendió 2,6% más y ganó 4,2% menos</h2>
+    <p class="intro">¿Dónde se fue la plata de esta ferretería? Busqué la causa en BigQuery, con nueve consultas de SQL, y la dejé en un tablero que podés abrir y filtrar.</p>
+    <div class="caso-in">
+      <a class="caso-img" href="caso-ferreteria/"><img src="img/tableros/ferreteria-900.jpg" srcset="img/tableros/ferreteria-900.jpg 900w, img/tableros/ferreteria.jpg 1600w" sizes="(max-width:900px) 100vw, 690px" alt="Tablero de la ferretería: venta, ganancia, qué deja cada familia y por qué cambió la venta" width="1600" height="1067" loading="lazy"></a>
+      <div>
+        <ul class="hallazgos">
+          <li><b>−10,4%</b><span>de unidades. No vendió más: vendió más caro.</span></li>
+          <li><b>$ 14 de cada $ 100</b><span>dejan las herramientas, la segunda familia que más vende. La tornillería deja $ 53.</span></li>
+          <li><b>$ 66 mil</b><span>dejó el mes de la promo de pintura. El anterior, sin promo, había dejado $ 324 mil.</span></li>
+          <li><b>16 clientes</b><span>que compraban seguido dejaron de comprar.</span></li>
+        </ul>
+        <p class="etiquetas"><span>SQL</span><span>BigQuery</span><span>Power BI</span><span>DAX</span><span>Python</span></p>
+        <div class="botones">
+          <a class="btn verde" href="caso-ferreteria/">Abrir el tablero</a>
+          <a class="btn linea-oscura" href="https://github.com/jpberitan-data/caso-ferreteria-bigquery-powerbi">Ver el SQL en GitHub</a>
+        </div>
+      </div>
+    </div>
+    <figure class="consulta">
+      <figcaption><b>Una de las nueve consultas:</b> ¿la promo de pintura dejó plata?</figcaption>
+      <pre tabindex="0"><code><b>WITH</b> meses <b>AS</b> (
+  <b>SELECT</b> m.orden, m.nombre, <b>SUM</b>(v.cantidad) <b>AS</b> unidades, <b>SUM</b>(v.venta) <b>AS</b> venta, <b>SUM</b>(v.margen) <b>AS</b> margen
+  <b>FROM</b> ferreteria.v_ventas <b>AS</b> v
+  <b>JOIN</b> <b>UNNEST</b>([
+    <b>STRUCT</b>(1 <b>AS</b> orden, <i>'Abril, sin promo'</i> <b>AS</b> nombre, 4 <b>AS</b> mes),
+    <b>STRUCT</b>(2, <i>'Mayo, con promo'</i>, 5),
+    <b>STRUCT</b>(3, <i>'Junio, sin promo'</i>, 6)]) <b>AS</b> m <b>USING</b> (mes)
+  <b>WHERE</b> v.familia = <i>'Pintura'</i> <b>AND</b> v.anio = 2026
+  <b>GROUP BY</b> m.orden, m.nombre
+)
+<b>SELECT</b>
+  nombre, unidades, venta, margen,
+  <b>ROUND</b>(margen / unidades, 2) <b>AS</b> deja_por_unidad,
+  <s>-- unidades que habría que haber vendido para ganar lo mismo que en abril</s>
+  <b>CAST</b>(<b>CEIL</b>(<b>ROUND</b>(<b>FIRST_VALUE</b>(margen) <b>OVER</b> (<b>ORDER BY</b> orden) * unidades / margen, 4)) <b>AS</b> <b>INT64</b>) <b>AS</b> unidades_para_empatar_abril
+<b>FROM</b> meses
+<b>ORDER BY</b> orden;</code></pre>
+      <p class="resultado"><span>Lo que dejó cada mes:</span><span>Abril, sin promo <b>$ 324 mil</b></span><span>Mayo, con promo <b>$ 66 mil</b></span><span>Junio, sin promo <b>$ 302 mil</b></span></p>
+    </figure>
+    <p class="nota">Los datos, los vendedores y los clientes se crearon para este caso, con errores a propósito como los que trae un archivo exportado de un sistema. Pesos uruguayos, sin IVA, de enero a noviembre de 2026 contra los mismos meses de 2025.</p>
   </div>
 </section>
 
@@ -190,7 +237,7 @@
       <p>Soy ingeniero mecánico. Trabajé en logística, en el área de expedición, donde aplicaba mejora continua (Lean): medir los desvíos, encontrar la causa y cambiar el proceso.</p>
       <p>De ahí pasé a los datos. Hoy trabajo como analista de datos en el área comercial y estudio la Licenciatura en Economía. Me interesan los números que explican cómo funciona un negocio, y también una economía.</p>
       <h3>Herramientas</h3>
-      <p class="chips"><span>Power BI (DAX, Power Query)</span><span>Python (pandas)</span><span>SQL</span><span>Excel avanzado</span><span>Tableau</span><span>Looker Studio</span></p>
+      <p class="chips"><span>Power BI (DAX, Power Query)</span><span>Python (pandas)</span><span>SQL (BigQuery)</span><span>Excel avanzado</span><span>Tableau</span><span>Looker Studio</span></p>
     </div>
     <ol class="linea-tiempo">
       <li><b>2026 – hoy</b><span>Analista de datos, área comercial</span></li>
