@@ -118,11 +118,20 @@ nav a:hover{color:var(--oro-c);background:rgba(255,255,255,.05)}
 .nota{font-size:14px;color:var(--gris);margin:22px 0 0}
 
 /* Cómo trabajo */
-.metodo{background:var(--crema);padding:80px 0;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
-.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
-.pasos div{border-top:3px solid var(--oro);padding-top:20px}
-.pasos h3{color:var(--v900);margin-bottom:10px}
-.pasos p{color:#2F4237;font-size:16px;margin:0}
+.metodo{background:var(--v900);color:var(--claro);padding:88px 0}
+.metodo-cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 56px;align-items:end;margin-bottom:44px}
+.metodo-cab p{margin:0;color:var(--suave);max-width:36em}
+.pasos{list-style:none;margin:0;padding:0}
+.pasos li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 56px;padding:32px 0;border-top:1px solid rgba(199,171,110,.35)}
+.pasos h3{font-size:clamp(22px,2.4vw,28px);font-weight:900;display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.pasos h3 span{color:var(--oro);min-width:.7em}
+.paso-txt p{margin:0;color:var(--suave);max-width:32em}
+.prueba p{margin:0;color:var(--claro)}
+.prueba .prueba-n{font-size:clamp(28px,3.6vw,42px);line-height:1.1;font-weight:900;letter-spacing:-.02em;color:var(--oro);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.prueba a{display:inline-block;margin-top:8px;padding:8px 0;color:var(--oro-c);font-weight:500;text-underline-offset:4px;text-decoration-color:var(--oro)}
+.prueba a:hover{color:var(--claro)}
+.metodo-real{margin:0;padding-top:28px;border-top:1px solid rgba(199,171,110,.35);color:var(--suave);max-width:none}
+.metodo-real b{color:var(--claro)}
 
 /* Sobre mí */
 .sobre{padding:88px 0}
@@ -151,6 +160,7 @@ nav a:hover{color:var(--oro-c);background:rgba(255,255,255,.05)}
 .contacto h2{color:var(--claro);margin-bottom:14px}
 .contacto p{color:#E3D5BA;margin-bottom:28px}
 .contacto .botones{justify-content:center}
+.contacto .correo a{font-size:clamp(20px,2.6vw,28px);font-weight:700;color:var(--oro);text-underline-offset:6px;overflow-wrap:anywhere}
 
 /* Pie */
 .pie{background:var(--v900);color:var(--suave);font-size:14px;border-top:1px solid rgba(199,171,110,.2)}
@@ -164,7 +174,9 @@ nav a:hover{color:var(--oro-c);background:rgba(255,255,255,.05)}
   .portada-in,.sobre-in{grid-template-columns:1fr;gap:40px}
   .portada-img{padding:0 0 0 14px}
   .portada-img .atras{top:-16px;right:-2%}
-  .pasos{grid-template-columns:1fr;gap:28px}
+  .metodo-cab,.pasos li{grid-template-columns:1fr}
+  .metodo-cab{gap:14px;margin-bottom:32px}
+  .metodo{padding:64px 0}
   .caso-in{grid-template-columns:1fr;gap:28px}
   .panel{grid-template-columns:1fr;padding:40px 24px 0;gap:0}
   .panel-txt{padding-bottom:28px}

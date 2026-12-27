@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan Pablo Beritán · Datos para negocios</title>
 <meta name="description" content="Ingeniero y analista de datos en Montevideo. Qué se vende, qué deja ganancia y dónde se pierde plata. Seis tableros públicos en Power BI con datos de INAC, INE y UCI.">
+<meta name="google-site-verification" content="fyZNy5azM7t2mDFrMPOU9SjeaxGKk598LkK12P1ZyDA">
 <link rel="canonical" href="https://jpberitan-data.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Juan Pablo Beritán · Datos para negocios">
@@ -209,23 +210,59 @@
   </div>
 </section>
 
-<section class="metodo">
+<section id="como-trabajo" class="metodo">
   <div class="ancho">
-    <h2>Cómo trabajo</h2>
-    <div class="pasos">
-      <div>
-        <h3>Entiendo el proceso antes de tocar los datos</h3>
-        <p>Vengo de la operación. Antes de armar un tablero pregunto cómo se genera cada número y quién lo va a usar.</p>
-      </div>
-      <div>
-        <h3>Limpio y valido antes de graficar</h3>
-        <p>Cito la fuente de cada dato y agrego controles que tienen que cerrar, como una fila que tiene que dar cero. Si un total no cuadra, no se publica.</p>
-      </div>
-      <div>
-        <h3>Mido si el cambio funcionó</h3>
-        <p>Un número sirve si cambia una decisión. En expedición bajé 25% las incidencias midiendo los desvíos y rediseñando los flujos.</p>
-      </div>
+    <div class="metodo-cab">
+      <h2>Cómo trabajo</h2>
+      <p>Cuatro pasos, con la prueba al lado. Los ejemplos salen del caso de la ferretería, un negocio inventado con todo el trabajo a la vista.</p>
     </div>
+    <ol class="pasos">
+      <li>
+        <div class="paso-txt">
+          <h3><span>1</span>Pregunto</h3>
+          <p>Antes de abrir un archivo, acuerdo qué hay que contestar y quién va a usar la respuesta. Vengo de la operación: pregunto cómo se genera cada número.</p>
+        </div>
+        <div class="prueba">
+          <p class="prueba-n">Nueve preguntas</p>
+          <p>Cada una tiene su consulta. Por ejemplo: ¿vendió más, o vendió más caro?</p>
+          <a href="https://github.com/jpberitan-data/caso-ferreteria-bigquery-powerbi/blob/main/README.md">Ver las nueve preguntas</a>
+        </div>
+      </li>
+      <li>
+        <div class="paso-txt">
+          <h3><span>2</span>Limpio</h3>
+          <p>Los archivos traen filas repetidas, fechas en dos formatos y códigos que no existen. Nada se borra en silencio: cada fila que sale queda con su motivo.</p>
+        </div>
+        <div class="prueba">
+          <p class="prueba-n">197 filas afuera</p>
+          <p>188 estaban repetidas y 9 eran de prueba.</p>
+          <a href="https://github.com/jpberitan-data/caso-ferreteria-bigquery-powerbi/blob/main/sql/01_limpiar.sql">Ver la limpieza en SQL</a>
+        </div>
+      </li>
+      <li>
+        <div class="paso-txt">
+          <h3><span>3</span>Controlo</h3>
+          <p>Recalculo todo desde los archivos originales por otro camino. Si un total no cierra, no se publica.</p>
+        </div>
+        <div class="prueba">
+          <p class="prueba-n">Coincide al centavo</p>
+          <p>Las siete consultas de análisis, en BigQuery y en Python.</p>
+          <a href="https://github.com/jpberitan-data/caso-ferreteria-bigquery-powerbi/blob/main/scripts/comprobar.py">Ver la comprobación</a>
+        </div>
+      </li>
+      <li>
+        <div class="paso-txt">
+          <h3><span>4</span>Muestro qué hacer</h3>
+          <p>Un número sirve si cambia una decisión. El tablero termina en qué revisar primero, y después se mide si el cambio funcionó.</p>
+        </div>
+        <div class="prueba">
+          <p class="prueba-n">7.680 unidades</p>
+          <p>había que vender para ganar lo mismo que el mes anterior, sin promo. Se vendieron 1.560.</p>
+          <a href="caso-ferreteria/">Abrir el tablero</a>
+        </div>
+      </li>
+    </ol>
+    <p class="metodo-real"><b>En la operación, con un caso real:</b> en expedición bajé 25% las incidencias midiendo los desvíos y rediseñando los flujos.</p>
   </div>
 </section>
 
@@ -266,9 +303,11 @@
 <section id="contacto" class="contacto">
   <div class="ancho">
     <h2>Hablemos</h2>
-    <p>Si tenés un negocio, contame por Instagram qué número no lográs ver. Si es por trabajo, escribime por LinkedIn.</p>
+    <p>Si tenés un negocio, contame qué número no lográs ver, por correo o por Instagram. Si es por trabajo, escribime por correo o por LinkedIn.</p>
+    <p class="correo"><a href="mailto:beritan.datos@gmail.com">beritan.datos@gmail.com</a></p>
     <div class="botones">
-      <a class="btn oro" href="https://www.instagram.com/juanpabloberitan/">Escribirme por Instagram</a>
+      <a class="btn oro" href="mailto:beritan.datos@gmail.com">Escribirme por correo</a>
+      <a class="btn linea" href="https://www.instagram.com/juanpabloberitan/">Escribirme por Instagram</a>
       <a class="btn linea" href="https://www.linkedin.com/in/jpberitan-data/">Escribirme por LinkedIn</a>
     </div>
   </div>
@@ -279,9 +318,11 @@
 <footer class="pie">
   <div class="ancho pie-in">
     <img class="logo" src="img/logo-jb.png" alt="" width="14" height="22">
-    <p>Juan Pablo Beritán · Montevideo, 2026</p>
+    <p>Juan Pablo Beritán · Montevideo, Uruguay</p>
   </div>
 </footer>
 
+<script>if(location.host!=="jpberitan-data.github.io")window.goatcounter={no_onload:true}</script>
+<script data-goatcounter="https://jpberitan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
