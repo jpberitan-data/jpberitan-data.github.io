@@ -51,6 +51,14 @@ textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--oro);outline-o
 .btn{min-height:48px;padding:12px 22px;font:700 16px Roboto,Arial,sans-serif;border:2px solid var(--v7);background:#fff;color:var(--v9);text-decoration:none;cursor:pointer}
 .btn.oro{background:var(--oro);border-color:var(--oro)}
 @media(max-width:760px){.caja,.sigue{grid-template-columns:minmax(0,1fr)}form,.res{padding:24px 20px}.caja{--k:18px}}
+
+.plan{margin-top:28px;border:2px solid var(--v7);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;padding:32px}
+.plan h2{font-size:28px;font-weight:900;line-height:1.12;margin-bottom:8px;text-wrap:balance}.plan form{background:none;padding:0}
+.plan .campo input{font-size:18px;font-weight:400;padding-left:12px}
+.acepto{display:flex;gap:12px;font-weight:400;align-items:flex-start;padding-block:4px}.acepto input{flex:none;width:24px;height:24px;min-height:0;margin:1px 0 0;accent-color:var(--v7)}
+.acepto input:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.error{font-weight:700}.error:empty{display:none}details{font-size:16px}summary{cursor:pointer;font-weight:700;padding-block:10px}details p+p{margin-top:8px}
+@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr);padding:24px 20px;gap:20px}}
 </style>
 </head>
 <body>
@@ -80,10 +88,27 @@ textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--oro);outline-o
 <p class="lee" id="lee"></p>
 </section>
 </div>
+<section class="plan" id="plan">
+<div><h2>Probalo con todos tus productos</h2>
+<p>Te doy una planilla que hace esta cuenta para 100 productos a la vez. Ponés un descuento y ves cuáles ganan y cuáles pierden.</p>
+<p class="nota" style="margin-top:12px">Es gratis. Funciona en Excel.</p></div>
+<form id="fp" novalidate>
+<label for="correo">Tu correo<span class="campo"><input id="correo" type="email" autocomplete="email" inputmode="email"></span></label>
+<label for="rubro">¿Qué vendés? <small style="display:inline">(opcional)</small><span class="campo"><input id="rubro" maxlength="80"></span></label>
+<label class="acepto" for="ok"><input id="ok" type="checkbox"><span>Acepto que Juan Pablo guarde mi correo y me escriba sobre precios y datos para mi negocio.</span></label>
+<p class="error" id="err" role="alert"></p>
+<div><button class="btn oro" type="submit" id="baja">Descargar la planilla</button></div>
+<details><summary>Qué hago con tu correo</summary>
+<p>Guardo tu correo, lo que vendés, la fecha y desde dónde llegaste. Los números de la calculadora no los recibo.</p>
+<p>Lo uso solo yo, Juan Pablo Beritán, para escribirte. No se lo paso a nadie para que te venda.</p>
+<p>Para verlo, corregirlo o borrarlo, escribime a beritan.datos@gmail.com.</p></details>
+</form>
+<div id="gracias" hidden tabindex="-1"><h2 id="lt">Listo, la planilla se está descargando</h2><p>Empezá por la hoja «Mis promos». Si un número te sorprende, mandame una captura y lo miramos.</p><p style="margin-top:12px"><a class="btn oro" id="otra" style="display:inline-block" href="Promos-de-todos-mis-productos.xlsx" download>Descargar otra vez</a></p><p class="nota" style="margin-top:12px">¿No baja? Abrí esta página en el navegador del celular, fuera de Instagram.</p></div>
+</section>
 <section class="sigue" id="sigue">
 <div><h2>¿Querés que lo miremos con tus ventas reales?</h2>
 <p>Mandame este resultado y contame qué vendés. Te contesto yo, Juan Pablo.</p>
-<p class="nota" style="margin-top:12px">Lo que escribís acá no se guarda ni lo veo, salvo que me lo mandes.</p></div>
+<p class="nota" style="margin-top:12px">Este mensaje y los números de la calculadora no los veo, salvo que me los mandes.</p></div>
 <div><label for="msj">Tu mensaje, lo podés cambiar</label>
 <textarea id="msj" rows="5" style="margin-top:6px"></textarea>
 <div class="bot"><button class="btn oro" id="ig" type="button" data-goatcounter-click="promo-instagram">Copiar y abrir Instagram</button><a class="btn" id="mail" data-goatcounter-click="promo-correo" href="mailto:beritan.datos@gmail.com">Mandar por correo</a></div>
@@ -123,7 +148,7 @@ function ver(){
   const r=cuenta(a,c,d,u,e);
   const lista=r.estado!=='falta'&&r.estado!=='mal';
   $('barras').hidden=!lista;$('barras').style.display=lista?'':'none';
-  $('sigue').style.display=lista?'':'none';
+  $('sigue').style.display=$('plan').style.display=lista?'':'none';
   if(!lista){
     texto('tit','Todavía no hay resultado');
     texto('gran',r.estado==='falta'?'Completá los cuatro primeros números':'Revisá los números');
@@ -169,6 +194,20 @@ $('ig').addEventListener('click',async()=>{
 });
 ver();
 }
+</script>
+<script>
+{const q=i=>document.getElementById(i),LISTA='https://lista-correos.beritan.workers.dev/correo';
+const origen=()=>{const d=new URLSearchParams(location.search).get('de');if(/^[a-z0-9-]{1,30}$/.test(d||''))return d;try{return new URL(document.referrer).hostname}catch(_){return 'directo'}};
+q('fp').addEventListener('submit',async e=>{e.preventDefault();
+const correo=q('correo').value.trim(),mal=!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo),no=!q('ok').checked;
+q('err').textContent=mal?'Revisá el correo: parece incompleto.':no?'Para descargarla, marcá que aceptás que te escriba.':'';
+if(mal||no){q(mal?'correo':'ok').focus();return}
+q('baja').disabled=true;q('baja').textContent='Un momento…';let r;
+try{r=await fetch(LISTA,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({correo,rubro:q('rubro').value,origen:origen(),acepto:true}),signal:AbortSignal.timeout(8000)})}catch(_){}
+q('baja').disabled=false;q('baja').textContent='Descargar la planilla';
+if(r&&r.status===400){q('err').textContent='Revisá el correo: parece incompleto.';q('correo').focus();return}
+if(!r||!r.ok)q('lt').textContent='No pude guardar tu correo, pero la planilla es tuya igual';
+q('fp').style.display='none';q('gracias').hidden=false;q('gracias').focus();q('otra').click();});}
 </script>
 <script>if(location.host!=="jpberitan-data.github.io")window.goatcounter={no_onload:true}</script>
 <script data-goatcounter="https://jpberitan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
