@@ -1,4 +1,4 @@
-# jpberitan-data.github.io
+# beritandatos.com
 
 Web de portafolio de Juan Pablo Beritán, analista de datos en Montevideo.
 
