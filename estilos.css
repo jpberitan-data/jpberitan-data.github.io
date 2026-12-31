@@ -102,6 +102,7 @@ nav a:hover{color:var(--oro-c);background:rgba(255,255,255,.05)}
 .tableros{padding:88px 0 72px;background:var(--papel)}
 .intro{font-size:19px;color:var(--gris);max-width:42em;margin:14px 0 40px}
 .grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grilla.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tarjeta{background:#fff;border:1px solid var(--borde);border-radius:4px;overflow:hidden}
 .tarjeta .img{display:block;background:var(--crema);border-bottom:1px solid var(--borde)}
 .tarjeta .img img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .3s}
@@ -172,6 +173,7 @@ nav a:hover{color:var(--oro-c);background:rgba(255,255,255,.05)}
 /* Tablet y celular */
 @media (max-width:900px){
   .portada{padding-top:44px}
+  .grilla.tres{grid-template-columns:1fr}
   .portada-in,.sobre-in{grid-template-columns:1fr;gap:40px}
   .portada-img{padding:0 0 0 14px}
   .portada-img .atras{top:-16px;right:-2%}
