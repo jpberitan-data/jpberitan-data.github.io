@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De la planilla a SQL · Distribuidora Horno Sur · Juan Pablo Beritán</title>
+<meta name="description" content="Caso de estudio evolutivo sobre una distribuidora inventada en Uruguay: de una planilla Excel a Power BI v1, salto a BigQuery SQL con el Año 1 igual al peso (0,00) y Tablero v2 con Mejora continua.">
+<link rel="canonical" href="https://beritandatos.com/caso-distribuidora/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="De la planilla a SQL · Distribuidora Horno Sur · Juan Pablo Beritán">
+<meta property="og:description" content="Cómo evoluciona el análisis de datos de Excel a BigQuery SQL sin tirar el tablero: comercial, expedición y mejora continua en una distribuidora inventada.">
+<meta property="og:url" content="https://beritandatos.com/caso-distribuidora/">
+<meta property="og:image" content="https://beritandatos.com/img/tableros/distribuidora-mejora.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="#042315">
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="ancho barra-in">
+    <a class="marca" href="../#inicio" aria-label="Inicio">
+      <img class="logo" src="../img/logo-jb.png" alt="" width="20" height="31">
+      <span>Juan Pablo Beritán</span>
+    </a>
+    <nav>
+      <a href="../#evolucion">Resumen</a>
+      <a href="#v1">Tablero v1 (Excel)</a>
+      <a href="#v2">Tablero v2 (SQL)</a>
+      <a href="#conciliacion">Conciliación y Lean</a>
+      <a href="../#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="caso-pag">
+  <div class="ancho">
+    <a class="volver" href="../#evolucion">← Volver a beritandatos.com</a>
+    <p class="meta">Caso de estudio · distribuidora inventada · 4 etapas</p>
+    <h1>De la planilla a SQL: Distribuidora «Horno Sur»</h1>
+    <p class="intro">Recorrido completo del análisis de datos en una distribuidora inventada de insumos para panaderías y pizzerías en Uruguay. El foco está en <b>comercial, expedición y mejora continua (Lean)</b>: primero ordenar en Excel, después ver el desvío en Power BI v1 y recién cuando el volumen rompe la planilla migrar a BigQuery SQL <b>con el Año&nbsp;1 igual al peso (0,00) y sin obligar al equipo a aprender otro tablero</b>.</p>
+
+    <div class="botones">
+      <a class="btn verde" href="distribuidora-v2-sql.pdf">Descargar PDF Tablero v2 (4 págs.)</a>
+      <a class="btn linea-oscura" href="https://github.com/jpberitan-data/de-la-planilla-a-sql-distribuidora">Ver el proyecto en GitHub</a>
+      <a class="btn linea-oscura" href="distribuidora-v1-excel.pdf">Descargar PDF Tablero v1 (3 págs.)</a>
+      <a class="btn linea-oscura" href="Distribuidora_HornoSur_2025.xlsx">Descargar planilla Excel Año 1</a>
+    </div>
+
+    <ol class="etapas">
+      <li>
+        <p class="etapa-n">Etapa 1 · Planilla</p>
+        <h3>Planilla Año 1 (2025)</h3>
+        <p>5 hojas compatibles con Excel y Google Sheets (1.749 pedidos, 4.541 líneas, 60 clientes en el año, 2 vendedores). <code>Costos_Reparto</code> recalcula fletes ($&nbsp;420 / $&nbsp;680) y re-despachos (+$&nbsp;150).</p>
+      </li>
+      <li>
+        <p class="etapa-n">Etapa 2 · Tablero v1</p>
+        <h3>Power BI v1 sobre Excel</h3>
+        <p>3 páginas (47 medidas DAX) conectadas directo al archivo Excel. Muestra que post-15:00 a 24 h salió en partes 62,0% en 2025 (63,3% en ene–jun) frente a 9,8% a 48 h, y el salto de OTIF en julio 2025 (74,6% → 92,1%).</p>
+      </li>
+      <li>
+        <p class="etapa-n">Etapa 3 · Salto a SQL</p>
+        <h3>BigQuery SQL (24 meses)</h3>
+        <p>Pasa de 1.749 a 9.933 pedidos por año (220 clientes, 5 vendedores, 2 depósitos, 36.724 líneas, precios mensuales con <code>LEAD</code> y notas de crédito). 7 consultas SQL limpian 413 filas sucias y pasan 19 controles <code>ASSERT</code>.</p>
+      </li>
+      <li>
+        <p class="etapa-n">Etapa 4 · Tablero v2</p>
+        <h3>Power BI v2 + Mejora continua</h3>
+        <p>Conserva idénticas las 3 páginas y 47 medidas de v1, agrega filtro de Depósito y suma la Página 4 para medir la réplica del estándar Lean en Canelones (arrancó en 73,2% y subió a 91,1%).</p>
+      </li>
+    </ol>
+
+    <section id="v1" class="bloque-gal">
+      <h2>Tablero v1 — Conectado a la planilla Excel (Año 1 · 2025)</h2>
+      <p class="intro">Tres páginas construidas sobre <code>Distribuidora_HornoSur_2025.xlsx</code>. Las imágenes son <b>vistas previas dibujadas con los mismos datos del modelo, no capturas de Power BI</b>. Tocá cualquier lámina para verla en tamaño completo.</p>
+      <div class="galeria-laminas">
+        <figure class="lamina">
+          <a href="img/v1-01-resumen.jpg"><img src="img/v1-01-resumen.jpg" alt="Vista previa del Tablero v1 Página 1 Resumen: venta, margen comercial, flete, re-despacho, Queda y evolución OTIF en 2025" width="1600" height="900" loading="lazy"></a>
+          <figcaption><b>1. Resumen (Año 1, sin filtros)</b>Las 3 partes del margen comercial (Queda + flete base + re-despacho) y el salto de OTIF desde julio 2025 (74,6% → 92,1%). Queda pasa de 17,5% a 18,5% de la venta.</figcaption>
+        </figure>
+        <figure class="lamina">
+          <a href="img/v1-02-expedicion-y-otif.jpg"><img src="img/v1-02-expedicion-y-otif.jpg" alt="Vista previa del Tablero v1 Página 2 Expedición y OTIF: motivos de entrega parcial, comparación antes y después de las 15:00 y simulador" width="1600" height="900" loading="lazy"></a>
+          <figcaption><b>2. Expedición y OTIF (Año 1, sin filtros)</b>El 82,2% de las entregas parciales nació post-15:00. En todo 2025, post-15:00 a 24 h salió parcial 62,0% frente a 9,8% a 48 h (en pedidos post-15:00 bajó de 55,6% antes a 11,2% después).</figcaption>
+        </figure>
+        <figure class="lamina">
+          <a href="img/v1-03-comercial-y-clientes.jpg"><img src="img/v1-03-comercial-y-clientes.jpg" alt="Vista previa del Tablero v1 Página 3 Comercial y clientes: desempeño por vendedor y pausas mayores a 45 días según entregas parciales" width="1600" height="900" loading="lazy"></a>
+          <figcaption><b>3. Comercial y clientes (Año 1, sin filtros)</b>Desempeño por vendedor y pausas &gt;45 días (relación creada en los datos): 29 de 44 clientes (65,9%) con ≥ 2 parciales dejaron de pedir por más de 45 días frente a 0 de 8 (0,0%) con 0 parciales.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="v2" class="bloque-gal">
+      <h2>Tablero v2 — Reconectado a BigQuery SQL (24 meses · 2025–2026)</h2>
+      <p class="intro">Las mismas 3 páginas y 47 medidas base de v1 ahora sobre 11.682 pedidos y 2 depósitos, más la Página 4 de <em>Mejora continua</em>. El tablero ya corre en Power BI Web sobre BigQuery. Las imágenes son vistas previas dibujadas con los mismos datos; las <a href="https://github.com/jpberitan-data/de-la-planilla-a-sql-distribuidora/tree/main/04-tablero-sql/capturas">capturas de Power BI</a> están en GitHub.</p>
+      <div class="galeria-laminas">
+        <figure class="lamina">
+          <a href="img/v2-01-resumen.jpg"><img src="img/v2-01-resumen.jpg" alt="Vista previa del Tablero v2 Página 1 Resumen 24 meses: pasó de 1.749 a 9.933 pedidos por año con 92,3% de OTIF post-estándar" width="1600" height="900" loading="lazy"></a>
+          <figcaption><b>1. Resumen (24 meses, sin filtros)</b>Misma estructura que v1, con filtro de Año y Depósito. Pasó de 1.749 a 9.933 pedidos por año; venta acumulada $&nbsp;162.711.373 y Queda $&nbsp;30.803.006.</figcaption>
+        </figure>
+        <figure class="lamina">
+          <a href="img/v2-02-expedicion-y-otif.jpg"><img src="img/v2-02-expedicion-y-otif.jpg" alt="Vista previa del Tablero v2 Página 2 Expedición y OTIF 24 meses: post-15:00 a 24 h salió en partes 52,5% y a 48 h 7,1%" width="1600" height="900" loading="lazy"></a>
+          <figcaption><b>2. Expedición y OTIF (24 meses, sin filtros)</b>Post-15:00 prometido a 24 h tuvo 52,5% de parciales frente a 7,1% a 48 h. El cambio real en pedidos post-15:00 fue de 48,1% antes a 9,0% después (total: 21,7% a 4,4%).</figcaption>
+        </figure>
+        <figure class="lamina">
+          <a href="img/v2-03-comercial-y-clientes.jpg"><img src="img/v2-03-comercial-y-clientes.jpg" alt="Vista previa del Tablero v2 Página 3 Comercial y clientes 24 meses: 5 vendedores y 271 evaluaciones cliente-año" width="1600" height="900" loading="lazy"></a>
+          <figcaption><b>3. Comercial y clientes (24 meses, sin filtros)</b>Los 5 vendedores y 271 evaluaciones cliente-año: 101 de 192 evaluaciones (52,6%) con ≥ 2 parciales dejaron de pedir &gt;45 días frente a 2 de 48 (4,2%) con 0 parciales.</figcaption>
+        </figure>
+        <figure class="lamina">
+          <a href="img/v2-04-mejora-continua.jpg"><img src="img/v2-04-mejora-continua.jpg" alt="Vista previa del Tablero v2 Página 4 Mejora continua: curva OTIF Montevideo y Canelones, tabla Antes vs Después y ahorro estimado de $ 1.091.683" width="1600" height="900" loading="lazy"></a>
+          <figcaption><b>4. Mejora continua (Lean, sin filtros)</b>El estándar subió el OTIF unos 18 pp en cada depósito (+18,1 pp Montevideo, +17,9 pp Canelones; +18,6 pp combinado). Canelones arrancó en 73,2% y al replicar el estándar subió a 91,1%.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="conciliacion" class="bloque-gal">
+      <h2>Control de conciliación y resultado Lean</h2>
+      <p class="intro">Las 7 consultas corrieron en Google BigQuery y pasaron los 19 controles: la limpieza de los CSV crudos deja el Año&nbsp;1 igual al peso (0,00) contra la planilla Excel del mismo generador. Un recálculo independiente en Python da los mismos valores.</p>
+
+      <div class="tabla-wrap">
+        <table class="tabla-datos">
+          <thead>
+            <tr>
+              <th>Depósito</th>
+              <th>Antes</th>
+              <th>Después</th>
+              <th class="num">OTIF antes</th>
+              <th class="num">OTIF después</th>
+              <th class="num">Parciales ant.</th>
+              <th class="num">Parciales des.</th>
+              <th class="num">Ahorro est. re-despachos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Montevideo (18 m)</td>
+              <td>Ene–Jun 2025</td>
+              <td>Jul 2025–Dic 2026</td>
+              <td class="num">74,6%</td>
+              <td class="num">92,7%</td>
+              <td class="num">21,0%</td>
+              <td class="num">4,0%</td>
+              <td class="num">$&nbsp;810.149</td>
+            </tr>
+            <tr>
+              <td>Canelones (5 m)</td>
+              <td>Abr–Jul 2026</td>
+              <td>Ago–Dic 2026</td>
+              <td class="num">73,2%</td>
+              <td class="num">91,1%</td>
+              <td class="num">22,1%</td>
+              <td class="num">5,6%</td>
+              <td class="num">$&nbsp;281.534</td>
+            </tr>
+            <tr>
+              <td>Total combinado</td>
+              <td>Antes del estándar</td>
+              <td>Después del estándar</td>
+              <td class="num">73,7%</td>
+              <td class="num">92,3%</td>
+              <td class="num">21,7%</td>
+              <td class="num">4,4%</td>
+              <td class="num">$&nbsp;1.091.683</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="nota"><b>Aviso sobre los datos y las vistas previas:</b> Distribuidora «Horno Sur» es una <b>distribuidora inventada</b> creada para este caso de estudio; no corresponde a ninguna empresa real de Uruguay y cualquier parecido de nombres de clientes o barrios es casual. Las imágenes son vistas previas dibujadas con los mismos datos de cada tablero, no capturas de Power BI; las capturas del Tablero v2 están en GitHub. Los montos están en pesos uruguayos ($&nbsp;UYU). El ahorro de $&nbsp;1.091.683 (1.528 entregas parciales evitadas acumuladas en 18 meses de Montevideo y 5 meses de Canelones) es una estimación directa de viajes y re-armado evitados ($&nbsp;420 / $&nbsp;680 de flete + $&nbsp;150 de re-armado), suponiendo que sin el estándar la tasa previa habría seguido igual, y no monetiza la retención de clientes (en 2026 los 60 clientes de 2025 vuelven a comprar).</p>
+    </section>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="ancho pie-in">
+    <img class="logo" src="../img/logo-jb.png" alt="" width="14" height="22">
+    <p>Juan Pablo Beritán · Montevideo, Uruguay</p>
+  </div>
+</footer>
+
+<script>if(location.host!=="beritandatos.com")window.goatcounter={no_onload:true}</script>
+<script data-goatcounter="https://jpberitan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -31,6 +31,7 @@
     </a>
     <nav>
       <a href="#negocios">Negocios</a>
+      <a href="#evolucion">Excel a SQL</a>
       <a href="#caso">Caso SQL</a>
       <a href="#tableros">Tableros</a>
       <a href="#sobre-mi">Sobre mí</a>
@@ -87,6 +88,68 @@
       </div>
       <img class="personaje" src="img/personaje.webp" alt="Juan Pablo Beritán en versión dibujada, señalando las preguntas" width="484" height="700" loading="lazy">
     </div>
+  </div>
+</section>
+
+<section id="evolucion" class="caso evolucion">
+  <div class="ancho">
+    <p class="meta">Caso de estudio · distribuidora inventada</p>
+    <h2>De la planilla a SQL: cómo crece el análisis sin tirar el tablero</h2>
+    <p class="intro">No hace falta comprar un sistema caro el primer día para ver dónde perdés plata. En <b>Distribuidora «Horno Sur»</b> (distribuidora inventada de insumos para panaderías y pizzerías en Uruguay) recorrés 4 etapas: arrancás en Excel, armás un tablero claro y recién cuando el negocio crece pasás la lógica a BigQuery SQL <b>con el Año&nbsp;1 igual al peso (0,00) contra la planilla original y conservando el mismo tablero</b>.</p>
+    <div class="caso-in">
+      <a class="caso-img" href="caso-distribuidora/"><img src="img/tableros/distribuidora-mejora-900.jpg" srcset="img/tableros/distribuidora-mejora-900.jpg 900w, img/tableros/distribuidora-mejora.jpg 1600w" sizes="(max-width:900px) 100vw, 690px" alt="Vista previa del Tablero v2 de Distribuidora Horno Sur: evolución del OTIF en Montevideo y Canelones y ahorro estimado en re-despachos" width="1600" height="900" loading="lazy"></a>
+      <div>
+        <ul class="hallazgos">
+          <li><b>0,00</b><span>de diferencia entre el Año&nbsp;1 en Excel y la limpieza SQL ($&nbsp;18.898.960 de venta y $&nbsp;3.389.255 de Queda; 19 de 19 controles aprobados en BigQuery).</span></li>
+          <li><b>~18 pp de OTIF</b><span>en cada depósito al aplicar el corte de las 15:00 y el checklist (+18,1 pp en Montevideo, +17,9 pp en Canelones; +18,6 pp total combinado).</span></li>
+          <li><b>4,4% parciales</b><span>después del estándar operativo (venían en 21,7%; en pedidos post-15:00 bajaron de 48,1% antes a 9,0% después).</span></li>
+          <li><b>$&nbsp;1.091.683</b><span>de ahorro estimado directo en 1.528 entregas parciales evitadas (18 meses en Montevideo + 5 en Canelones, suponiendo que sin estándar la tasa previa habría seguido igual; sin monetizar clientes).</span></li>
+        </ul>
+        <p class="etiquetas"><span>Excel</span><span>Power BI</span><span>BigQuery SQL</span><span>DAX</span><span>Mejora continua</span></p>
+        <div class="botones">
+          <a class="btn verde" href="caso-distribuidora/">Ver las 4 etapas y vistas previas</a>
+          <a class="btn linea-oscura" href="https://github.com/jpberitan-data/de-la-planilla-a-sql-distribuidora">Ver el proyecto en GitHub</a>
+          <a class="btn linea-oscura" href="caso-distribuidora/distribuidora-v2-sql.pdf">PDF Tablero v2 (4 págs.)</a>
+          <a class="btn linea-oscura" href="caso-distribuidora/Distribuidora_HornoSur_2025.xlsx">Descargar planilla Excel</a>
+        </div>
+      </div>
+    </div>
+    <ol class="etapas">
+      <li>
+        <p class="etapa-n">Etapa 1 · Año 1 (2025)</p>
+        <h3>La planilla en Excel</h3>
+        <p>1 depósito, 2 vendedores, 60 clientes en el año y 1.749 pedidos. Cinco hojas estándar para Excel o Google Sheets con valores guardados y tarifas de reparto parametrizables.</p>
+      </li>
+      <li>
+        <p class="etapa-n">Etapa 2 · Power BI v1</p>
+        <h3>El primer tablero</h3>
+        <p>Tres páginas conectadas al Excel. En 2025, post-15:00 a 24 h salió parcial el 62,0% (63,3% en ene–jun) frente a 9,8% a 48 h; tras el estándar de julio, el OTIF pasó de 74,6% a 92,1%.</p>
+      </li>
+      <li>
+        <p class="etapa-n">Etapa 3 · 24 meses</p>
+        <h3>El salto a BigQuery SQL</h3>
+        <p>Al pasar de 1.749 a 9.933 pedidos por año (220 clientes, 2 depósitos y 36.724 líneas con precios mensuales y notas de crédito), 7 consultas SQL limpian 413 filas sucias y dejan el Año&nbsp;1 igual al peso (0,00).</p>
+      </li>
+      <li>
+        <p class="etapa-n">Etapa 4 · Power BI v2</p>
+        <h3>Mismo tablero + Lean</h3>
+        <p>Conserva las 3 páginas y 47 medidas de v1 en BigQuery, suma Depósito y muestra la réplica en Canelones: arrancó sin estándar en 73,2% y al aplicarlo en ago 2026 subió a 91,1%.</p>
+      </li>
+    </ol>
+    <figure class="consulta">
+      <figcaption><b>Consulta sobre la tabla final:</b> comparación Antes vs. Después en cada depósito (<code>distribuidora.mejora_continua</code>)</figcaption>
+      <pre tabindex="0"><code><b>SELECT</b>
+  deposito,
+  otif_antes_pct,
+  otif_despues_pct,
+  parciales_despues_pct,
+  <s>-- estimación directa de viajes y re-armado evitados (sin monetizar retención de clientes)</s>
+  ahorro_estimado_redespacho
+<b>FROM</b> distribuidora.mejora_continua
+<b>ORDER BY</b> deposito <b>DESC</b>;</code></pre>
+      <p class="resultado"><span>Impacto Lean por depósito:</span><span>Montevideo <b>74,6% → 92,7% ($&nbsp;810.149)</b></span><span>Canelones <b>73,2% → 91,1% ($&nbsp;281.534)</b></span><span>Total estimado <b>$&nbsp;1.091.683</b></span></p>
+    </figure>
+    <p class="nota">Distribuidora «Horno Sur» es una distribuidora inventada creada para demostrar el método; no corresponde a ninguna empresa real de Uruguay y cualquier parecido de nombres de clientes o barrios es casual. Las imágenes son vistas previas dibujadas con los mismos datos de cada tablero; las capturas de Power BI del Tablero v2 están en GitHub. El ahorro ($&nbsp;1.091.683 sobre 1.528 entregas parciales evitadas en 18 meses de Montevideo y 5 de Canelones) es una estimación directa bajo los supuestos de flete y re-armado ($&nbsp;420 / $&nbsp;680 + $&nbsp;150), suponiendo que sin el estándar la tasa previa habría seguido igual, y no monetiza la retención de clientes.</p>
   </div>
 </section>
 
