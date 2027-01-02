@@ -136,18 +136,33 @@
         <p>Conserva las 3 páginas y 47 medidas de v1 en BigQuery, suma Depósito y muestra la réplica en Canelones: arrancó sin estándar en 73,2% y al aplicarlo en ago 2026 subió a 91,1%.</p>
       </li>
     </ol>
-    <figure class="consulta">
-      <figcaption><b>Consulta sobre la tabla final:</b> comparación Antes vs. Después en cada depósito (<code>distribuidora.mejora_continua</code>)</figcaption>
-      <pre tabindex="0"><code><b>SELECT</b>
-  deposito,
-  otif_antes_pct,
-  otif_despues_pct,
-  parciales_despues_pct,
-  <s>-- estimación directa de viajes y re-armado evitados (sin monetizar retención de clientes)</s>
-  ahorro_estimado_redespacho
-<b>FROM</b> distribuidora.mejora_continua
-<b>ORDER BY</b> deposito <b>DESC</b>;</code></pre>
-      <p class="resultado"><span>Impacto Lean por depósito:</span><span>Montevideo <b>74,6% → 92,7% ($&nbsp;810.149)</b></span><span>Canelones <b>73,2% → 91,1% ($&nbsp;281.534)</b></span><span>Total estimado <b>$&nbsp;1.091.683</b></span></p>
+    <figure class="base">
+      <figcaption>
+        <h3>La base SQL de la distribuidora, por dentro</h3>
+        <p>El SQL leyó 50.548 filas de siete archivos, apartó 413 con el motivo anotado y armó once tablas en BigQuery. La base pasó 19 de 19 controles y el tablero lee de ahí.</p>
+      </figcaption>
+      <div class="base-in">
+        <div>
+          <div class="esquema" role="img" aria-label="Esquema de la base: la tabla pedidos, con 11.682 filas, se une con lineas_venta (36.724) y remitos (12.801) por número de pedido, con costos_despacho (3) por zona y con clientes (220) por código de cliente.">
+            <p class="t-hecho"><b>pedidos</b><span>11.682 filas</span></p>
+            <p class="t-dim usa"><b>lineas_<wbr>venta</b><span>36.724 filas</span></p><i class="cruce usa"></i><p class="t-col usa">nro_pedido</p>
+            <p class="t-dim usa"><b>remitos</b><span>12.801 filas</span></p><i class="cruce usa"></i><p class="t-col usa">nro_pedido</p>
+            <p class="t-dim usa"><b>costos_<wbr>despacho</b><span>3 filas</span></p><i class="cruce usa"></i><p class="t-col usa">zona</p>
+            <p class="t-dim"><b>clientes</b><span>220 filas</span></p><i class="cruce"></i><p class="t-col">cod_cliente</p>
+            <p class="t-col t-resto">es_otif, costo_<wbr>redespacho</p>
+          </div>
+          <p class="clave">En dorado, las tablas que se cruzan para responder la pregunta.</p>
+        </div>
+        <div class="respuesta">
+          <h4>¿Llegan mejor los pedidos con el corte de las 15:00 y el checklist?</h4>
+          <p class="que-mide">Pedidos entregados completos y en fecha (OTIF), antes y después</p>
+          <ul class="barras">
+            <li><p><span>Montevideo</span><b>74,6% → 92,7%</b></p><div class="riel"><i class="antes" style="width:74.56%"></i><i class="sube" style="width:18.13%"></i></div><p class="pie-barra">$&nbsp;810.149 de ahorro estimado</p></li>
+            <li><p><span>Canelones</span><b>73,2% → 91,1%</b></p><div class="riel"><i class="antes" style="width:73.22%"></i><i class="sube" style="width:17.88%"></i></div><p class="pie-barra">$&nbsp;281.534 de ahorro estimado</p></li>
+          </ul>
+          <a class="leer" href="https://github.com/jpberitan-data/de-la-planilla-a-sql-distribuidora/blob/main/03-salto-a-sql/sql/07_mejora_continua_antes_y_despues.sql">Leer la consulta en GitHub</a>
+        </div>
+      </div>
     </figure>
     <p class="nota">Distribuidora «Horno Sur» es una distribuidora inventada creada para demostrar el método; no corresponde a ninguna empresa real de Uruguay y cualquier parecido de nombres de clientes o barrios es casual. Las imágenes son vistas previas dibujadas con los mismos datos de cada tablero; las capturas de Power BI del Tablero v2 están en GitHub. El ahorro ($&nbsp;1.091.683 sobre 1.528 entregas parciales evitadas en 18 meses de Montevideo y 5 de Canelones) es una estimación directa bajo los supuestos de flete y re-armado ($&nbsp;420 / $&nbsp;680 + $&nbsp;150), suponiendo que sin el estándar la tasa previa habría seguido igual, y no monetiza la retención de clientes.</p>
   </div>
@@ -174,26 +189,33 @@
         </div>
       </div>
     </div>
-    <figure class="consulta">
-      <figcaption><b>Una de las nueve consultas:</b> ¿la promo de pintura dejó plata?</figcaption>
-      <pre tabindex="0"><code><b>WITH</b> meses <b>AS</b> (
-  <b>SELECT</b> m.orden, m.nombre, <b>SUM</b>(v.cantidad) <b>AS</b> unidades, <b>SUM</b>(v.venta) <b>AS</b> venta, <b>SUM</b>(v.margen) <b>AS</b> margen
-  <b>FROM</b> ferreteria.v_ventas <b>AS</b> v
-  <b>JOIN</b> <b>UNNEST</b>([
-    <b>STRUCT</b>(1 <b>AS</b> orden, <i>'Abril, sin promo'</i> <b>AS</b> nombre, 4 <b>AS</b> mes),
-    <b>STRUCT</b>(2, <i>'Mayo, con promo'</i>, 5),
-    <b>STRUCT</b>(3, <i>'Junio, sin promo'</i>, 6)]) <b>AS</b> m <b>USING</b> (mes)
-  <b>WHERE</b> v.familia = <i>'Pintura'</i> <b>AND</b> v.anio = 2026
-  <b>GROUP BY</b> m.orden, m.nombre
-)
-<b>SELECT</b>
-  nombre, unidades, venta, margen,
-  <b>ROUND</b>(margen / unidades, 2) <b>AS</b> deja_por_unidad,
-  <s>-- unidades que habría que haber vendido para ganar lo mismo que en abril</s>
-  <b>CAST</b>(<b>CEIL</b>(<b>ROUND</b>(<b>FIRST_VALUE</b>(margen) <b>OVER</b> (<b>ORDER BY</b> orden) * unidades / margen, 4)) <b>AS</b> <b>INT64</b>) <b>AS</b> unidades_para_empatar_abril
-<b>FROM</b> meses
-<b>ORDER BY</b> orden;</code></pre>
-      <p class="resultado"><span>Lo que dejó cada mes:</span><span>Abril, sin promo <b>$ 324 mil</b></span><span>Mayo, con promo <b>$ 66 mil</b></span><span>Junio, sin promo <b>$ 302 mil</b></span></p>
+    <figure class="base">
+      <figcaption>
+        <h3>La base SQL de la ferretería, por dentro</h3>
+        <p>El SQL leyó 33.078 filas exportadas del sistema, apartó 197 repetidas o de prueba y dejó 32.881 ventas limpias en BigQuery. La base pasó 6 de 6 controles y con esas tablas se arma el tablero.</p>
+      </figcaption>
+      <div class="base-in">
+        <div>
+          <div class="esquema" role="img" aria-label="Esquema de la base: la tabla ventas, con 32.881 filas, se une con productos (49) por código de producto, con costos (192) por código de producto y fecha, y con clientes (161) por código de cliente.">
+            <p class="t-hecho"><b>ventas</b><span>32.881 filas</span></p>
+            <p class="t-dim usa"><b>productos</b><span>49 filas</span></p><i class="cruce usa"></i><p class="t-col usa">cod_producto</p>
+            <p class="t-dim usa"><b>costos</b><span>192 filas</span></p><i class="cruce usa"></i><p class="t-col usa">cod_producto, fecha</p>
+            <p class="t-dim"><b>clientes</b><span>161 filas</span></p><i class="cruce"></i><p class="t-col">cod_cliente</p>
+            <p class="t-col t-resto">cantidad, venta, costo</p>
+          </div>
+          <p class="clave">En dorado, las tablas que se cruzan para responder la pregunta.</p>
+        </div>
+        <div class="respuesta">
+          <h4>¿La promo de pintura dejó plata?</h4>
+          <p class="que-mide">Lo que dejó la pintura cada mes, una de las nueve consultas</p>
+          <ul class="barras">
+            <li><p><span>Abril, sin promo</span><b>$&nbsp;324 mil</b></p><div class="riel"><i class="antes" style="width:100%"></i></div></li>
+            <li><p><span>Mayo, con promo</span><b>$&nbsp;66 mil</b></p><div class="riel"><i class="sube" style="width:20.3%"></i></div></li>
+            <li><p><span>Junio, sin promo</span><b>$&nbsp;302 mil</b></p><div class="riel"><i class="antes" style="width:93.3%"></i></div></li>
+          </ul>
+          <a class="leer" href="https://github.com/jpberitan-data/caso-ferreteria-bigquery-powerbi/blob/main/sql/05_la_promo.sql">Leer la consulta en GitHub</a>
+        </div>
+      </div>
     </figure>
     <p class="nota">Los datos, los vendedores y los clientes se crearon para este caso, con errores a propósito como los que trae un archivo exportado de un sistema. Pesos uruguayos, sin IVA, de enero a noviembre de 2026 contra los mismos meses de 2025.</p>
   </div>
