@@ -143,15 +143,32 @@
       </figcaption>
       <div class="base-in">
         <div>
-          <div class="esquema" role="img" aria-label="Esquema de la base: la tabla pedidos, con 11.682 filas, se une con lineas_venta (36.724) y remitos (12.801) por número de pedido, con costos_despacho (3) por zona y con clientes (220) por código de cliente.">
-            <p class="t-hecho"><b>pedidos</b><span>11.682 filas</span></p>
-            <p class="t-dim usa"><b>lineas_<wbr>venta</b><span>36.724 filas</span></p><i class="cruce usa"></i><p class="t-col usa">nro_pedido</p>
-            <p class="t-dim usa"><b>remitos</b><span>12.801 filas</span></p><i class="cruce usa"></i><p class="t-col usa">nro_pedido</p>
-            <p class="t-dim usa"><b>costos_<wbr>despacho</b><span>3 filas</span></p><i class="cruce usa"></i><p class="t-col usa">zona</p>
-            <p class="t-dim"><b>clientes</b><span>220 filas</span></p><i class="cruce"></i><p class="t-col">cod_cliente</p>
-            <p class="t-col t-resto">es_otif, costo_<wbr>redespacho</p>
+          <div class="modelo" role="img" aria-label="Modelo de la base. Un pedido tiene de 1 a 6 líneas de venta y sale en 1 a 3 remitos: las tres tablas se unen por nro_pedido. Un cliente hace muchos pedidos: se unen por cod_cliente. Cada zona tiene un costo de despacho que vale para muchos pedidos: se unen por zona.">
+            <p class="m-tit m-der" style="grid-row:1"><b>pedidos</b><span>11.682 filas</span></p>
+            <i class="m-fondo" style="grid-row:2/8"></i>
+            <p class="m-col m-der" style="grid-row:2">nro_<wbr>pedido</p>
+            <p class="m-frase" style="grid-row:3/5">Un pedido tiene de 1 a 6 líneas de venta.</p>
+            <p class="m-frase dos" style="grid-row:5/8">El mismo pedido sale en 1 a 3 remitos.</p>
+            <i class="m-fondo" style="grid-row:8/11"></i>
+            <p class="m-col m-der" style="grid-row:8">cod_<wbr>cliente</p>
+            <p class="m-frase" style="grid-row:9/11">Un cliente hace muchos pedidos.</p>
+            <i class="m-fondo fin" style="grid-row:11/13"></i>
+            <p class="m-col m-der" style="grid-row:11">zona</p>
+            <p class="m-frase" style="grid-row:12">Cada zona tiene un costo, que vale para muchos pedidos.</p>
+            <p class="m-tit m-izq pri" style="grid-row:1"><b>lineas_<wbr>venta</b><span>36.724 filas</span></p>
+            <p class="m-col m-izq fin" style="grid-row:2">nro_<wbr>pedido</p>
+            <p class="m-tit m-izq" style="grid-row:4"><b>remitos</b><span>12.801 filas</span></p>
+            <p class="m-col m-izq fin" style="grid-row:5">nro_<wbr>pedido</p>
+            <p class="m-tit m-izq" style="grid-row:7"><b>clientes</b><span>220 filas</span></p>
+            <p class="m-col m-izq fin" style="grid-row:8">cod_<wbr>cliente</p>
+            <p class="m-tit m-izq" style="grid-row:10"><b>costos_<wbr>despacho</b><span>3 filas</span></p>
+            <p class="m-col m-izq fin" style="grid-row:11">zona</p>
+            <span class="m-union" style="grid-row:2"><b>∞</b><b>1</b></span>
+            <span class="m-union" style="grid-row:5"><b>∞</b><b>1</b></span>
+            <span class="m-union" style="grid-row:8"><b>1</b><b>∞</b></span>
+            <span class="m-union" style="grid-row:11"><b>1</b><b>∞</b></span>
           </div>
-          <p class="clave">En dorado, las tablas que se cruzan para responder la pregunta.</p>
+          <p class="clave">Cada línea muestra por qué columna se unen dos tablas. El 1 es una sola fila; el ∞, muchas.</p>
         </div>
         <div class="respuesta">
           <h4>¿Llegan mejor los pedidos con el corte de las 15:00 y el checklist?</h4>
@@ -196,14 +213,29 @@
       </figcaption>
       <div class="base-in">
         <div>
-          <div class="esquema" role="img" aria-label="Esquema de la base: la tabla ventas, con 32.881 filas, se une con productos (49) por código de producto, con costos (192) por código de producto y fecha, y con clientes (161) por código de cliente.">
-            <p class="t-hecho"><b>ventas</b><span>32.881 filas</span></p>
-            <p class="t-dim usa"><b>productos</b><span>49 filas</span></p><i class="cruce usa"></i><p class="t-col usa">cod_producto</p>
-            <p class="t-dim usa"><b>costos</b><span>192 filas</span></p><i class="cruce usa"></i><p class="t-col usa">cod_producto, fecha</p>
-            <p class="t-dim"><b>clientes</b><span>161 filas</span></p><i class="cruce"></i><p class="t-col">cod_cliente</p>
-            <p class="t-col t-resto">cantidad, venta, costo</p>
+          <div class="modelo" role="img" aria-label="Modelo de la base. Un cliente compra muchas veces: clientes y ventas se unen por cod_cliente. Un producto aparece en muchas ventas: productos y ventas se unen por cod_producto. Cada venta toma un solo costo: el de su producto, vigente en la fecha de la venta.">
+            <p class="m-tit m-der" style="grid-row:1"><b>ventas</b><span>32.881 filas</span></p>
+            <i class="m-fondo" style="grid-row:2/5"></i>
+            <p class="m-col m-der" style="grid-row:2">cod_<wbr>cliente</p>
+            <p class="m-frase" style="grid-row:3/5">Un cliente compra muchas veces.</p>
+            <i class="m-fondo" style="grid-row:5/9"></i>
+            <p class="m-col m-der" style="grid-row:5">cod_<wbr>producto</p>
+            <p class="m-frase" style="grid-row:6/8">Un producto aparece en muchas ventas.</p>
+            <i class="m-fondo fin" style="grid-row:9/11"></i>
+            <p class="m-col m-der" style="grid-row:9">fecha</p>
+            <p class="m-frase" style="grid-row:10">Cada venta toma un solo costo: el de su producto, vigente ese día.</p>
+            <p class="m-tit m-izq pri" style="grid-row:1"><b>clientes</b><span>161 filas</span></p>
+            <p class="m-col m-izq fin" style="grid-row:2">cod_<wbr>cliente</p>
+            <p class="m-tit m-izq" style="grid-row:4"><b>productos</b><span>49 filas</span></p>
+            <p class="m-col m-izq fin" style="grid-row:5">cod_<wbr>producto</p>
+            <p class="m-tit m-izq" style="grid-row:7"><b>costos</b><span>192 filas</span></p>
+            <p class="m-col m-izq" style="grid-row:8">cod_<wbr>producto</p>
+            <p class="m-col m-izq fin" style="grid-row:9">desde, hasta</p>
+            <span class="m-union" style="grid-row:2"><b>1</b><b>∞</b></span>
+            <span class="m-union" style="grid-row:5"><b>1</b><b>∞</b></span>
+            <span class="m-union doble" style="grid-row:8/10"><b>1</b><b>∞</b></span>
           </div>
-          <p class="clave">En dorado, las tablas que se cruzan para responder la pregunta.</p>
+          <p class="clave">Cada línea muestra por qué columna se unen dos tablas. El 1 es una sola fila; el ∞, muchas.</p>
         </div>
         <div class="respuesta">
           <h4>¿La promo de pintura dejó plata?</h4>
